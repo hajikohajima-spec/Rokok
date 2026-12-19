@@ -1,0 +1,42 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Light Palette — Botanical Dawn Wellness (Deep Eucalyptus, Sage Linen, Warm Amber)
+val EucalyptusDeep = Color(0xFF1F4E46)
+val EucalyptusDark = Color(0xFF163A34)
+val SeafoamMist = Color(0xFFCBE4DA)
+val SeafoamTint = Color(0xFFE7F2ED)
+val BotanicalSage = Color(0xFF4B7B6B)
+val SageWash = Color(0xFFDDECE5)
+val DawnAmber = Color(0xFFB87A3D)
+val DawnAmberContainer = Color(0xFFF6E6D2)
+val SoftTerracotta = Color(0xFFA94D45)
+val SoftTerracottaContainer = Color(0xFFF6E0DC)
+
+val LinenBackground = Color(0xFFF5F7F4)
+val CrispSurface = Color(0xFFFFFFFF)
+val SoftCardSurface = Color(0xFFECF2EE)
+val CardContainerHigh = Color(0xFFE4ECE7)
+val OutlineSage = Color(0xFFCBD7D1)
+val OutlineSubtle = Color(0xFFDFE7E3)
+val ForestInk = Color(0xFF172521)
+val MutedForestInk = Color(0xFF51655F)
+
+// Dark Palette — Serene Pine Twilight
+val NightPineBackground = Color(0xFF0E1715)
+val NightPineSurface = Color(0xFF15221F)
+val NightPineSurfaceLow = Color(0xFF1B2B27)
+val NightPineSurfaceHigh = Color(0xFF233631)
+val LuminousSeafoam = Color(0xFF8FD3BE)
+val DeepCanopyContainer = Color(0xFF1F4A42)
+val SoftNightSage = Color(0xFFA6CFC0)
+val NightSageContainer = Color(0xFF1E3831)
+val WarmChampagne = Color(0xFFE8BC84)
+val NightAmberContainer = Color(0xFF4B3720)
+val NightCoral = Color(0xFFE8A09A)
+val NightCoralContainer = Color(0xFF522D2A)
+val NightOutline = Color(0xFF2F443E)
+val MistWhiteInk = Color(0xFFE6EFEA)
+val NightMutedInk = Color(0xFF9DB2AB)
+val DeepInk = Color(0xFF0B2924)

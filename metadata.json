@@ -1,0 +1,6 @@
+{
+  "name": "ClearLeaf",
+  "description": "Calm quit-smoking companion tracking daily cigarette usage, money saved per pack, health recovery milestones, reminders, and craving journal reflections.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

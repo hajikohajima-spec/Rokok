@@ -1,0 +1,40 @@
+<resources>
+    <string name="app_name">ClearLeaf</string>
+    <string name="tagline">Breathe easier, one calm day at a time.</string>
+    <string name="sign_in_with_google">Continue with Google</string>
+    <string name="sign_in_subtitle">Sync your smoke-free progress, pack savings, and craving journal privately across devices.</string>
+    <string name="sign_out">Sign out</string>
+    <string name="retry">Retry</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="close">Close</string>
+
+    <!-- Bottom nav -->
+    <string name="nav_home">Today</string>
+    <string name="nav_health">Health</string>
+    <string name="nav_journal">Journal</string>
+    <string name="nav_packs">Packs</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">Daily Check-ins &amp; Milestones</string>
+    <string name="notif_channel_desc">Gentle daily motivation, smoke-free reminders, and health milestone celebrations.</string>
+    <string name="notif_permission_title">Stay encouraged</string>
+    <string name="notif_permission_desc">Allow gentle daily reminders and milestone celebrations to keep your streak strong.</string>
+    <string name="notif_enable_btn">Enable reminders</string>
+    <string name="notif_test_btn">Send test reminder</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_hero_morning">Peaceful misty eucalyptus hills at sunrise</string>
+    <string name="cd_health_lungs">Botanical illustration of blossoming eucalyptus lungs</string>
+    <string name="cd_journal_tea">Calm desk with an open journal and warm tea</string>
+    <string name="cd_milestone_dawn">Golden sunrise over calm mountain silhouettes</string>
+    <string name="cd_settings">Open settings</string>
+    <string name="cd_theme_toggle">Toggle light or dark mode</string>
+    <string name="cd_add_cigarette">Log one cigarette</string>
+    <string name="cd_remove_cigarette">Remove one cigarette</string>
+    <string name="cd_add_journal">Write journal entry</string>
+    <string name="cd_add_pack">Add pack tracker</string>
+    <string name="cd_breathe_guide">Open breathing exercise</string>
+</resources>

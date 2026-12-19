@@ -1,0 +1,93 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user quit-smoking profile, defaults, and celebrated milestones.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "quitDateMillis": { "type": "integer", "description": "Epoch milliseconds when the user quit or started tracking." },
+        "dailyGoalCigs": { "type": "integer", "description": "Daily target maximum cigarettes." },
+        "baselineCigsPerDay": { "type": "integer", "description": "Average cigarettes per day prior to quitting." },
+        "pricePerPack": { "type": "number", "description": "Default price per pack." },
+        "cigsPerPack": { "type": "integer", "description": "Default cigarettes per pack." },
+        "currencyCode": { "type": "string", "description": "Currency code such as USD, EUR, or GBP." },
+        "celebratedMilestones": { "type": "array", "description": "Bounded list of milestone IDs already celebrated." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "quitDateMillis", "dailyGoalCigs", "baselineCigsPerDay", "pricePerPack", "cigsPerPack", "currencyCode", "celebratedMilestones", "createdAt", "updatedAt"]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "Daily cigarette usage count and cravings resisted, keyed by yyyy-MM-dd.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "dateKey": { "type": "string", "description": "Local calendar day key in yyyy-MM-dd format." },
+        "cigarettesSmoked": { "type": "integer", "description": "Number of cigarettes smoked on this day." },
+        "cravingsResisted": { "type": "integer", "description": "Number of cravings resisted on this day." },
+        "goalCigs": { "type": "integer", "description": "Daily goal snapshot for this day." },
+        "note": { "type": "string", "description": "Optional short daily note." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "dateKey", "cigarettesSmoked", "cravingsResisted", "goalCigs", "createdAt", "updatedAt"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "User journal entry logging a craving, trigger, or daily reflection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "entryType": { "type": "string", "enum": ["CRAVING", "TRIGGER", "REFLECTION"], "description": "Category of the journal entry." },
+        "title": { "type": "string", "description": "Short entry headline." },
+        "notes": { "type": "string", "description": "Detailed reflection or context." },
+        "triggerTag": { "type": "string", "description": "Optional trigger tag such as Stress or Morning Coffee." },
+        "mood": { "type": "string", "description": "Optional mood label." },
+        "intensity": { "type": "integer", "description": "Craving or trigger intensity from 0 to 5." },
+        "resisted": { "type": "boolean", "description": "Whether the user resisted the craving." },
+        "dateKey": { "type": "string", "description": "Local calendar day key in yyyy-MM-dd format." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "entryType", "title", "notes", "intensity", "resisted", "dateKey", "createdAt", "updatedAt"]
+    },
+    "PackTracker": {
+      "title": "PackTracker",
+      "description": "Pack price and habit tracker used to calculate exact financial savings over time.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "name": { "type": "string", "description": "Display label or brand name of the pack." },
+        "pricePerPack": { "type": "number", "description": "Cost of a single pack." },
+        "cigsPerPack": { "type": "integer", "description": "Number of cigarettes per pack." },
+        "cigsPerDayBefore": { "type": "integer", "description": "Average cigarettes smoked per day from this pack." },
+        "currencyCode": { "type": "string", "description": "Currency code such as USD, EUR, or GBP." },
+        "startDateMillis": { "type": "integer", "description": "Epoch milliseconds when tracking began for this pack." },
+        "active": { "type": "boolean", "description": "Whether this pack tracker counts toward active totals." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "name", "pricePerPack", "cigsPerPack", "cigsPerDayBefore", "currencyCode", "startDateMillis", "active", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user quit-smoking profile and celebration tracking."
+    },
+    "/users/{userId}/daily_logs/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyLog" },
+      "description": "Per-user daily cigarette usage logs."
+    },
+    "/users/{userId}/journal_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/JournalEntry" },
+      "description": "Per-user cravings, triggers, and daily reflection journal entries."
+    },
+    "/users/{userId}/pack_trackers/{packId}": {
+      "schema": { "$ref": "#/entities/PackTracker" },
+      "description": "Per-user pack trackers with pack prices for exact savings calculations."
+    }
+  }
+}
