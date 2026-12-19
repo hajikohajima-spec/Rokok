@@ -69,6 +69,7 @@ import com.example.data.dailyCost
 import com.example.data.daysSmokeFree
 import com.example.data.formatCurrency
 import com.example.data.formatFriendlyDate
+import com.example.data.formatOneDecimal
 import com.example.data.moneySaved
 import com.example.data.packsAvoided
 import com.example.ui.components.RecoveryRingGauge
@@ -153,7 +154,7 @@ fun PackTrackerScreen(
                         )
                         SavingsMiniStat(
                             label = "Packs avoided",
-                            value = String.format(Locale.getDefault(), "%.1f", totalPacksAvoided),
+                            value = formatOneDecimal(totalPacksAvoided),
                             modifier = Modifier.weight(1f)
                         )
                         SavingsMiniStat(
@@ -421,7 +422,7 @@ private fun PackTrackerCard(
                         color = MaterialTheme.colorScheme.primary
                     )
                     Text(
-                        text = "${String.format(Locale.getDefault(), "%.1f", packsAvoided)} packs · $cigsAvoided cigarettes avoided",
+                        text = "${formatOneDecimal(packsAvoided)} packs · $cigsAvoided cigarettes avoided",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

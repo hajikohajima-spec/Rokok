@@ -339,6 +339,9 @@ fun formatCurrency(amount: Double, currencyCode: String): String {
     }
 }
 
+fun formatOneDecimal(value: Double): String =
+    String.format(Locale.getDefault(), "%.1f", max(0.0, value))
+
 fun formatDurationShort(millis: Long): String {
     val totalMinutes = max(0L, millis / 60_000L)
     val days = totalMinutes / (60 * 24)
